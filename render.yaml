@@ -13,8 +13,6 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
-      - key: DEMO_PASSWORD
-        sync: false
       - key: OPENAI_MODEL
         value: gpt-4.1-mini
       - key: OPENAI_REQUEST_LIMIT

@@ -67,7 +67,7 @@ h+=section('Prepare campaign draft',`<form id="campaign-form"><div class="form-g
 h+=section('Campaigns · '+s.campaigns.length,table(['Campaign proposal','Segment','Status','Review'],[...s.campaigns].reverse().map(c=>[draft(c),esc(c.segment),status(c.status),c.status==='Draft'?'<div class="actions">'+button('Approve','campaign-review',c.id,'true')+button('Reject','campaign-review',c.id,'false',true)+'</div>':'<span class="muted">Reviewed</span>'])));
 }
 if(tab==='Settings'){
-const values=[['Workspace','Academic CRM demonstration'],['Storage',s.storage],['Hosting',s.hosted?'Hosted demonstration':'Local demonstration'],['Access',s.protected?'Password protected':'Local access'],['OpenAI API key',s.configured?'Configured (not a live connectivity test)':'Not configured'],['Model',s.model||'gpt-4.1-mini'],['Requests this session',s.calls+' / '+s.limit],['Data policy','Synthetic data only']];
+const values=[['Workspace','Academic CRM demonstration'],['Storage',s.storage],['Hosting',s.hosted?'Hosted demonstration':'Local demonstration'],['Access','Open demonstration (no authentication)'],['OpenAI API key',s.configured?'Configured (not a live connectivity test)':'Not configured'],['Model',s.model||'gpt-4.1-mini'],['AI requests ('+(s.usageScope||'Process session')+')',s.calls+' / '+s.limit],['Data policy','Synthetic data only']];
 h+=section('Environment',`<div class="detail-grid">${values.map(([k,v])=>'<div>'+esc(k)+'</div><div><b>'+esc(v)+'</b></div>').join('')}</div>`,'',true);
 }
 $('#main').innerHTML=h;
@@ -76,4 +76,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 document.addEventListener('submit',e=>{const f=e.target;if(!['customer-form','feedback-form','campaign-form'].includes(f.id))return;e.preventDefault();if(busy||!f.reportValidity())return;if(f.id==='customer-form')act('customer',{name:field('name'),channel:field('channel'),purchases:field('purchases'),priceSensitive:field('price')==='Yes'});if(f.id==='feedback-form')act('feedback',{product:field('product'),text:field('feedback')});if(f.id==='campaign-form')act('campaign',{segment:field('segment')})});
 document.addEventListener('input',e=>{if(e.target.id!=='search'||busy)return;const input=e.target,value=input.value,pos=input.selectionStart;filters[tab]={...(filters[tab]||{}),query:value};render();const next=$('#search');if(next){next.focus();try{next.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{if(e.target.id==='filter'&&!busy){filters[tab]={...(filters[tab]||{}),filter:e.target.value};render()}});
-refresh().catch(e=>{$('#main').innerHTML='<p class="muted">'+esc(e.message)+'</p>'+button('Retry','refresh','','',true);notify(e.message,true)});
+function enterDemo(){try{sessionStorage.setItem('crm-demo-entered','1')}catch{}$('#welcome').hidden=true;$('#workspace-shell').hidden=false;refresh().catch(e=>{$('#main').innerHTML='<p class="muted">'+esc(e.message)+'</p>'+button('Retry','refresh','','',true);notify(e.message,true)});}
+$('#enter-demo').addEventListener('click',enterDemo);
+try{if(sessionStorage.getItem('crm-demo-entered')==='1')enterDemo()}catch{}
