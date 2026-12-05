@@ -1,1 +1,198 @@
-{"customers":[{"id":"C001","name":"Retail customer A","segment":"Loyal","purchases":8,"channel":"Retail"},{"id":"C002","name":"Retail customer B","segment":"Trial","purchases":1,"channel":"Online"},{"id":"C003","name":"Retail customer C","segment":"Price-sensitive","purchases":3,"channel":"Agent"},{"id":"C004","name":"Retail customer D","segment":"Loyal","purchases":6,"channel":"Online"}],"orders":[{"id":"O001","customer":"C001","product":"Original fermented pork","amount":250000,"status":"Delivered"},{"id":"O002","customer":"C002","product":"Chili-garlic fermented pork","amount":180000,"status":"Confirmed"},{"id":"O003","customer":"C003","product":"Original fermented pork","amount":320000,"status":"Shipped"},{"id":"O004","customer":"C004","product":"Bamboo tube fermented pork","amount":450000,"status":"Pending"}],"feedback":[{"id":"F001","product":"Original fermented pork","text":"The package seal was loose when the order arrived.","status":"Pending"},{"id":"F002","product":"Chili-garlic fermented pork","text":"Good flavor, but delivery took longer than expected.","status":"Pending"},{"id":"F003","product":"Bamboo tube fermented pork","text":"The product tasted great and the packaging was convenient.","status":"Pending"}],"campaigns":[]}
+{
+  "customers": [
+    {
+      "id": "C001",
+      "name": "Retail customer A",
+      "segment": "Loyal",
+      "purchases": 8,
+      "channel": "Retail"
+    },
+    {
+      "id": "C002",
+      "name": "Retail customer B",
+      "segment": "Trial",
+      "purchases": 1,
+      "channel": "Online"
+    },
+    {
+      "id": "C003",
+      "name": "Retail customer C",
+      "segment": "Price-sensitive",
+      "purchases": 3,
+      "channel": "Agent"
+    },
+    {
+      "id": "C004",
+      "name": "Retail customer D",
+      "segment": "Loyal",
+      "purchases": 6,
+      "channel": "Online"
+    },
+    {
+      "id": "C005",
+      "name": "Sample grocery outlet",
+      "segment": "Returning",
+      "purchases": 3,
+      "channel": "Agent"
+    },
+    {
+      "id": "C006",
+      "name": "Sample online customer E",
+      "segment": "Trial",
+      "purchases": 1,
+      "channel": "Online"
+    },
+    {
+      "id": "C007",
+      "name": "Sample supermarket branch",
+      "segment": "Returning",
+      "purchases": 4,
+      "channel": "Retail"
+    },
+    {
+      "id": "C008",
+      "name": "Sample online customer F",
+      "segment": "Price-sensitive",
+      "purchases": 2,
+      "channel": "Online"
+    }
+  ],
+  "orders": [
+    {
+      "id": "O001",
+      "customer": "C001",
+      "product": "Original fermented pork",
+      "amount": 250000,
+      "status": "Delivered"
+    },
+    {
+      "id": "O002",
+      "customer": "C002",
+      "product": "Chili-garlic fermented pork",
+      "amount": 180000,
+      "status": "Confirmed"
+    },
+    {
+      "id": "O003",
+      "customer": "C003",
+      "product": "Original fermented pork",
+      "amount": 320000,
+      "status": "Shipped"
+    },
+    {
+      "id": "O004",
+      "customer": "C004",
+      "product": "Bamboo tube fermented pork",
+      "amount": 450000,
+      "status": "Pending"
+    },
+    {
+      "id": "O005",
+      "customer": "C005",
+      "product": "Original fermented pork",
+      "amount": 480000,
+      "status": "Delivered"
+    },
+    {
+      "id": "O006",
+      "customer": "C006",
+      "product": "Chili-garlic fermented pork",
+      "amount": 150000,
+      "status": "Pending"
+    },
+    {
+      "id": "O007",
+      "customer": "C007",
+      "product": "Bamboo tube fermented pork",
+      "amount": 720000,
+      "status": "Confirmed"
+    },
+    {
+      "id": "O008",
+      "customer": "C008",
+      "product": "Chili-garlic fermented pork",
+      "amount": 195000,
+      "status": "Delivered"
+    },
+    {
+      "id": "O009",
+      "customer": "C001",
+      "product": "Original fermented pork",
+      "amount": 360000,
+      "status": "Delivered"
+    },
+    {
+      "id": "O010",
+      "customer": "C005",
+      "product": "Bamboo tube fermented pork",
+      "amount": 540000,
+      "status": "Shipped"
+    },
+    {
+      "id": "O011",
+      "customer": "C007",
+      "product": "Original fermented pork",
+      "amount": 620000,
+      "status": "Delivered"
+    },
+    {
+      "id": "O012",
+      "customer": "C004",
+      "product": "Chili-garlic fermented pork",
+      "amount": 280000,
+      "status": "Confirmed"
+    }
+  ],
+  "feedback": [
+    {
+      "id": "F001",
+      "product": "Original fermented pork",
+      "text": "The package seal was loose when the order arrived.",
+      "status": "Pending"
+    },
+    {
+      "id": "F002",
+      "product": "Chili-garlic fermented pork",
+      "text": "Good flavor, but delivery took longer than expected.",
+      "status": "Pending"
+    },
+    {
+      "id": "F003",
+      "product": "Bamboo tube fermented pork",
+      "text": "The product tasted great and the packaging was convenient.",
+      "status": "Pending"
+    },
+    {
+      "id": "F004",
+      "product": "Original fermented pork",
+      "text": "The flavor is consistent, but the instructions on the label are difficult to read.",
+      "status": "Pending"
+    },
+    {
+      "id": "F005",
+      "product": "Chili-garlic fermented pork",
+      "text": "I received a prompt response when I asked about storage instructions.",
+      "status": "Pending"
+    },
+    {
+      "id": "F006",
+      "product": "Bamboo tube fermented pork",
+      "text": "The outer packaging was dented. Please review how parcels are packed.",
+      "status": "Pending"
+    },
+    {
+      "id": "F007",
+      "product": "Original fermented pork",
+      "text": "I would like a smaller package at a lower price.",
+      "status": "Pending"
+    },
+    {
+      "id": "F008",
+      "product": "Chili-garlic fermented pork",
+      "text": "The delivery arrived on time and the package was intact.",
+      "status": "Pending"
+    }
+  ],
+  "campaigns": [],
+  "improvements": []
+}
